@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="UTF-8">
+    <title>Even / Odd Index Styling</title>
+    <style>
+        .even {
+        background-color: lightblue;
+        color: darkblue;
+        padding: 5px;
+        margin: 3px;
+        border-radius: 5px;
+        }
+        .odd {
+        background-color: lightgray;
+        color: black;
+        padding: 5px;
+        margin: 3px;
+        border-radius: 5px;
+        }
+    </style>
+    </head>
+<body>
+<div id="result"></div>
+<script>
+    var data = ["Ali", "Sara", "Omar", "Laila", "Hassan", "Mona"];
+    var resultDiv = document.getElementById("result");
+    for (var i = 0; i < data.length; i++) {
+    var p = document.createElement("p");
+        p.textContent =  data[i];
+        if (i % 2 === 0) {
+        p.className = "even";  
+        } else {
+        p.className = "odd"; 
+        }
+        resultDiv.appendChild(p);
+    }
+</script>
+
+</body>
+</html>

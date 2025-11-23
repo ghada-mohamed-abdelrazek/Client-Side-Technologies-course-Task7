@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>slideShow</title>
+</head>
+<body>
+    <img src="Images/1.png"  width="250" height="250" /><br /><br />
+    <input type="button" value="prev" id="prev"/>
+    &nbsp;&nbsp;
+    <input type="button" value="slideShow" id="slideShow" />
+    &nbsp;&nbsp;
+    <input type="button" value="stop" id="stp" />
+    &nbsp;&nbsp;
+    <input type="button" value="next" id="next" />
+    &nbsp;&nbsp;
+    <script>
+        img = document.querySelector("img")
+        next = document.querySelector("#next")
+        prev = document.querySelector("#prev")
+        slideShow = document.querySelector("#slideShow")
+        stp = document.querySelector("#stp")
+        counter = 1;
+
+        next.addEventListener('click', function () {
+            counter++;
+            if (counter > 6)
+            counter=1
+            img.src = "Images/" + counter + ".png"
+        })
+
+        prev.addEventListener('click', function () {
+            counter--;
+            if (counter >= 6)
+                counter = 0
+            img.src = "Images/" + counter + ".png"
+        })
+
+
+        slideShow.addEventListener("click", function () {
+            timer = setInterval(function () {
+                counter++;
+                if (counter > 6) counter = 1;
+                img.src = "Images/" + counter + ".png";
+            }, 1000)})
+
+        stp.addEventListener("click", function () {
+            clearInterval(timer);
+            timer = null;
+        });
+    </script>
+</body>
+</html>
